@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 
 export default function BackgroundRippleEffect() {
-  const [clickedCell, setClickedCell] = useState(null);
+  const [hoveredCell, setHoveredCell] = useState(null);
   const [rippleKey, setRippleKey] = useState(0);
 
   const rows = 10;
@@ -49,13 +49,13 @@ export default function BackgroundRippleEffect() {
         {cells.map((idx) => {
           const rowIdx = Math.floor(idx / cols);
           const colIdx = idx % cols;
-          const distance = clickedCell
-            ? Math.hypot(clickedCell.row - rowIdx, clickedCell.col - colIdx)
+          const distance = hoveredCell
+            ? Math.hypot(hoveredCell.row - rowIdx, hoveredCell.col - colIdx)
             : 0;
-          const delay = clickedCell ? Math.max(0, distance * 55) : 0;
+          const delay = hoveredCell ? Math.max(0, distance * 55) : 0;
           const duration = 200 + distance * 80;
 
-          const isRippling = clickedCell && rippleKey > 0;
+          const isRippling = hoveredCell && rippleKey > 0;
 
           return (
             <div
@@ -67,8 +67,8 @@ export default function BackgroundRippleEffect() {
                 "--delay": `${delay}ms`,
                 "--duration": `${duration}ms`,
               }}
-              onClick={() => {
-                setClickedCell({ row: rowIdx, col: colIdx });
+              onMouseEnter={() => {
+                setHoveredCell({ row: rowIdx, col: colIdx });
                 setRippleKey((k) => k + 1);
               }}
             />
