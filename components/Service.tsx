@@ -34,7 +34,7 @@ function Service() {
   return (
     <section
       id="services"
-      className="py-24 px-4 bg-gradient-to-b from-[#0F0D0D] via-[#0F0D0D] to-[#2EC4D4]/10"
+      className="py-24 px-4 bg-black"
     >
       <div className="max-w-7xl mx-auto">
 
