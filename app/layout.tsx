@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { FollowerPointerCard } from "@/components/ui/following-pointer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -24,16 +23,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" className="bg-black">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black`}
       >
-        <FollowerPointerCard 
-          className="min-h-screen"
-          title="Explore"
-        >
-          {children}
-        </FollowerPointerCard>
+        {children}
       </body>
     </html>
   );
