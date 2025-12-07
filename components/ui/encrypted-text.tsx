@@ -56,6 +56,7 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
 }) => {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true });
+  const [isMounted, setIsMounted] = useState(false);
 
   const [revealCount, setRevealCount] = useState<number>(0);
   const animationFrameRef = useRef<number | null>(null);
@@ -65,8 +66,13 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
     text ? generateGibberishPreservingSpaces(text, charset).split("") : [],
   );
 
+  // Fix hydration mismatch by only showing encrypted text after mount
   useEffect(() => {
-    if (!isInView) return;
+    setIsMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isInView || !isMounted) return;
 
     // Reset state for a fresh animation whenever dependencies change
     const initial = text
@@ -122,9 +128,27 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
         cancelAnimationFrame(animationFrameRef.current);
       }
     };
-  }, [isInView, text, revealDelayMs, charset, flipDelayMs]);
+  }, [isInView, isMounted, text, revealDelayMs, charset, flipDelayMs]);
 
   if (!text) return null;
+
+  // Show plain text during SSR to avoid hydration mismatch
+  if (!isMounted) {
+    return (
+      <motion.span
+        ref={ref}
+        className={cn(className)}
+        aria-label={text}
+        role="text"
+      >
+        {text.split("").map((char, index) => (
+          <span key={index} className={cn(encryptedClassName)}>
+            {char === " " ? " " : char}
+          </span>
+        ))}
+      </motion.span>
+    );
+  }
 
   return (
     <motion.span
