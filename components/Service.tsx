@@ -1,7 +1,7 @@
 "use client";
-import React from 'react';
-import { FocusCards } from './ui/focus-cards';
-import { EncryptedText } from './ui/encrypted-text';
+import React from "react";
+import { FocusCards } from "./ui/focus-cards";
+import { EncryptedText } from "./ui/encrypted-text";
 
 function Service() {
   const services = [
@@ -32,27 +32,38 @@ function Service() {
   ];
 
   return (
-    <section id="services" className="py-20 px-4 bg-black ">
+    <section
+      id="services"
+      className="py-24 px-4 bg-gradient-to-b from-[#0F0D0D] via-[#0F0D0D] to-[#2EC4D4]/10"
+    >
       <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-4">
-          <EncryptedText 
-            text="Our Services"
+
+        {/* Title */}
+        <h2 className="text-5xl md:text-6xl font-extrabold text-center mb-6 tracking-tight">
+          <EncryptedText
+            text="What We Offer"
             className="inline-block"
             revealDelayMs={30}
-            encryptedClassName="text-cyan-500"
+            encryptedClassName="text-[#2EC4D4]"
             revealedClassName="text-white"
           />
         </h2>
-        <p className="text-center text-neutral-400 mb-16 max-w-2xl mx-auto">
-          <EncryptedText 
-            text="We provide cutting-edge solutions to help your business thrive in the digital age"
+
+        {/* Subtitle */}
+        <p className="text-center text-[#FFFFFF]/60 mb-16 max-w-2xl mx-auto text-lg leading-relaxed">
+          <EncryptedText
+            text="Innovative, modern and scalable digital solutions crafted to accelerate your growth."
             className="inline-block"
             revealDelayMs={20}
-            encryptedClassName="text-neutral-600"
-            revealedClassName="text-neutral-400"
+            encryptedClassName="text-[#2EC4D4]/40"
+            revealedClassName="text-[#FFFFFF]/60"
           />
         </p>
-        <FocusCards cards={services} />
+
+        {/* Card Section */}
+        <div className="relative">
+          <FocusCards cards={services} />
+        </div>
       </div>
     </section>
   );

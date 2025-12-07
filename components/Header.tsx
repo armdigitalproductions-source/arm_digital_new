@@ -24,12 +24,20 @@ export default function Header() {
   ];
 
   return (
-    <Navbar>
+    <Navbar className=" text-white  ">
       {/* Desktop Navigation */}
       <NavBody>
-        <NavbarLogo />
-        <NavItems items={navItems} />
-        <NavbarButton href="#contact" variant="dark">
+        <NavbarLogo className="text-white" />
+        <NavItems
+          items={navItems}
+          className="space-x-6"
+          itemClass="text-white hover:text-[#2EC4D4] transition-colors"
+        />
+        <NavbarButton
+          href="#contact"
+          variant="dark"
+          className="bg-[#2EC4D4] text-[#0F0D0D] font-semibold hover:bg-white hover:text-[#0F0D0D] transition rounded-lg"
+        >
           Get Started
         </NavbarButton>
       </NavBody>
@@ -37,20 +45,37 @@ export default function Header() {
       {/* Mobile Navigation */}
       <MobileNav>
         <MobileNavHeader>
-          <NavbarLogo />
-          <MobileNavToggle isOpen={isOpen} onClick={() => setIsOpen(!isOpen)} />
+          <NavbarLogo className="text-white" />
+          <MobileNavToggle
+            isOpen={isOpen}
+            onClick={() => setIsOpen(!isOpen)}
+            className="text-white"
+          />
         </MobileNavHeader>
-        <MobileNavMenu isOpen={isOpen} onClose={() => setIsOpen(false)}>
+
+        <MobileNavMenu
+          isOpen={isOpen}
+          onClose={() => setIsOpen(false)}
+          className="bg-[#0F0D0D] text-white"
+        >
           {navItems.map((item, idx) => (
             <a
               key={idx}
               href={item.link}
-              className="text-neutral-600 dark:text-neutral-300"
+              className="text-white px-3 py-2 rounded hover:text-[#2EC4D4] transition-colors"
               onClick={() => setIsOpen(false)}
             >
               {item.name}
             </a>
           ))}
+
+          <a
+            href="#contact"
+            className="mt-4 bg-[#2EC4D4] text-[#0F0D0D] px-4 py-2 rounded-lg text-center font-semibold hover:bg-white transition"
+            onClick={() => setIsOpen(false)}
+          >
+            Get Started
+          </a>
         </MobileNavMenu>
       </MobileNav>
     </Navbar>

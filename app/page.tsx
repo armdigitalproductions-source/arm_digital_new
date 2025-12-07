@@ -4,6 +4,7 @@ import Service from "@/components/Service";
 import Tool from "@/components/Tool";
 import Showcase from "@/components/Showcase";
 import Testimonials from "@/components/Testimonials";
+import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <div className="min-h-screen bg-black">
@@ -17,6 +18,7 @@ export default function Home() {
         <Tool />
        <Showcase />
        <Testimonials  />
+       <Footer/>
     </div>
   );
 }
