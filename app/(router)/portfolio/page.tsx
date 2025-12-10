@@ -13,11 +13,6 @@ export default function PortfolioPage() {
 
       <PortfolioShowcase />
 
-      {/* CTA Section - subtle highlight */}
-      <section className="bg-gradient-to-b from-[#0F0D0D] via-[#0F0D0D] to-[#2EC4D4]/10">
-        <CTA />
-      </section>
-
       <Footer />
     </main>
   );
