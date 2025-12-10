@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 
 export default function BackgroundRippleEffect() {
-  const [hoveredCell, setHoveredCell] = useState(null);
+  const [hoveredCell, setHoveredCell] = useState<{ row: number; col: number } | null>(null);
   const [rippleKey, setRippleKey] = useState(0);
 
   const rows = 10;
@@ -66,7 +66,7 @@ export default function BackgroundRippleEffect() {
               style={{
                 "--delay": `${delay}ms`,
                 "--duration": `${duration}ms`,
-              }}
+              } as any}
               onMouseEnter={() => {
                 setHoveredCell({ row: rowIdx, col: colIdx });
                 setRippleKey((k) => k + 1);
