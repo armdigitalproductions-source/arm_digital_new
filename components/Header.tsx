@@ -27,11 +27,10 @@ export default function Header() {
     <Navbar className=" text-white  ">
       {/* Desktop Navigation */}
       <NavBody>
-        <NavbarLogo className="text-white" />
+        <NavbarLogo />
         <NavItems
           items={navItems}
-          className="space-x-6"
-          itemClass="text-white hover:text-[#2EC4D4] transition-colors"
+          className="space-x-6 text-white hover:text-[#2EC4D4] transition-colors"
         />
         <NavbarButton
           href="#contact"
@@ -45,11 +44,10 @@ export default function Header() {
       {/* Mobile Navigation */}
       <MobileNav>
         <MobileNavHeader>
-          <NavbarLogo className="text-white" />
+          <NavbarLogo />
           <MobileNavToggle
             isOpen={isOpen}
             onClick={() => setIsOpen(!isOpen)}
-            className="text-white"
           />
         </MobileNavHeader>
 
