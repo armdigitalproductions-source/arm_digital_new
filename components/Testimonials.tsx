@@ -32,7 +32,7 @@ function Testimonials() {
   ];
 
   return (
-    <section className="py-20 px-4 bg-black">
+    <section className="py-20 px-4 bg-black  ">
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-8">
           <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
@@ -55,7 +55,7 @@ function Testimonials() {
           </p>
         </div>
 
-        <AnimatedTestimonials testimonials={testimonials} autoplay={true} />
+        <AnimatedTestimonials testimonials={testimonials} autoplay={true}  />
       </div>
     </section>
   );
