@@ -11,6 +11,7 @@ import {
   NavbarLogo,
   NavbarButton,
 } from "@/components/ui/resizable-navbar";
+import Link from "next/link";
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
@@ -19,8 +20,7 @@ export default function Header() {
     { name: "Home", link: "#" },
     { name: "Services", link: "#services" },
     { name: "Tools", link: "#tools" },
-    { name: "About", link: "#about" },
-    { name: "Contact", link: "#contact" },
+    { name: "PortFolio", link: "/portfolio" },
   ];
 
   return (
@@ -37,7 +37,9 @@ export default function Header() {
           variant="dark"
           className="bg-[#2EC4D4] text-[#0F0D0D] font-semibold hover:bg-white hover:text-[#0F0D0D] transition rounded-lg"
         >
+          <Link href="/portfolio">
           Get Started
+          </Link>
         </NavbarButton>
       </NavBody>
 

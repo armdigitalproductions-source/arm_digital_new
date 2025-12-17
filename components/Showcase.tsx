@@ -1,278 +1,165 @@
 "use client";
-import React from 'react';
-import { GlowingEffect } from './ui/glowing-effect';
-import { EncryptedText } from './ui/encrypted-text';
+
+import React from "react";
+import { GlowingEffect } from "./ui/glowing-effect";
+import { EncryptedText } from "./ui/encrypted-text";
 
 function Showcase() {
-  const projects = [
-    {
-      title: "E-Commerce Platform",
-      description: "Full-stack online store with payment integration",
-      media: "https://images.unsplash.com/photo-1557821552-17105176677c?w=800&q=80",
-      type: "image" as const,
-    },
-    {
-      title: "Mobile Banking App",
-      description: "Secure financial management on the go",
-      media: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800&q=80",
-      type: "image" as const,
-    },
-    {
-      title: "AI Dashboard",
-      description: "Real-time analytics and insights platform",
-      media: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80",
-      type: "image" as const,
-    },
-    {
-      title: "Social Media App",
-      description: "Connect and share with your community",
-      media: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&q=80",
-      type: "image" as const,
-    },
-    {
-      title: "Fitness Tracker",
-      description: "Track your health and wellness journey",
-      media: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?w=800&q=80",
-      type: "image" as const,
-    },
-    {
-      title: "Smart Home Control",
-      description: "Manage your home from anywhere",
-      media: "https://images.unsplash.com/photo-1558002038-1055907df827?w=800&q=80",
-      type: "image" as const,
-    },
-    {
-      title: "Cloud Storage",
-      description: "Secure file storage and sharing solution",
-      media: "https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=800&q=80",
-      type: "image" as const,
-    },
-  ];
+const projects = [
+  {
+    title: "AI Product Demo",
+    description: "High-impact cinematic AI product showcase",
+    media: "https://res.cloudinary.com/dbjkhyb0g/video/upload/v1765890526/sample_edit_2_l8rpie.mp4",
+  },
+  {
+    title: "Founder Story",
+    description: "Personal brand video with storytelling focus",
+    media: "https://res.cloudinary.com/dbjkhyb0g/video/upload/v1765890519/sample_edit_jeff_adam_xli5rd.mp4",
+  },
+  {
+    title: "Apple Style Reel",
+    description: "Minimal, premium Apple-inspired product reel",
+    media: "https://res.cloudinary.com/dbjkhyb0g/video/upload/v1765890498/Apple_Style_Instagram_Reel_dyouac.mp4",
+  },
+  {
+    title: "Sora AI Edit",
+    description: "Next-gen AI cinematic visual storytelling",
+    media: "https://res.cloudinary.com/dbjkhyb0g/video/upload/v1765890479/sora_edit_nyfhd7.mp4",
+  },
+  {
+    title: "Creative Edit",
+    description: "Fast-paced modern social media edit",
+    media: "https://res.cloudinary.com/dbjkhyb0g/video/upload/v1765890526/sample_edit_2_l8rpie.mp4",
+  },
+  {
+    title: "Brand Highlight",
+    description: "High-retention branded video content",
+    media: "https://res.cloudinary.com/dbjkhyb0g/video/upload/v1765890519/sample_edit_jeff_adam_xli5rd.mp4",
+  },
+  {
+    title: "Premium Reel",
+    description: "Luxury visual identity showcase",
+    media: "https://res.cloudinary.com/dbjkhyb0g/video/upload/v1765890498/Apple_Style_Instagram_Reel_dyouac.mp4",
+  },
+];
+
+
+  const VideoCard = ({
+    project,
+    large = false,
+  }: {
+    project: (typeof projects)[number];
+    large?: boolean;
+  }) => (
+    <div className="relative h-full rounded-2xl border border-neutral-800 p-2 md:rounded-3xl md:p-3">
+      <GlowingEffect
+        spread={40}
+        glow
+        disabled={false}
+        proximity={64}
+        inactiveZone={0.01}
+      />
+
+<div className="group relative flex h-full flex-col justify-end overflow-hidden rounded-xl bg-neutral-900">
+  <video
+    src={project.media}
+    autoPlay
+    loop
+    muted
+    playsInline
+    preload="auto"
+    className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 pointer-events-auto"
+    onMouseEnter={(e) => {
+      const video = e.currentTarget;
+      video.muted = false;
+      video.volume = 1;
+      video.play(); // 👈 IMPORTANT
+    }}
+    onMouseLeave={(e) => {
+      const video = e.currentTarget;
+      video.muted = true;
+    }}
+  />
+
+  {/* Gradient Overlay (NO POINTER EVENTS) */}
+  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
+
+  {/* Text (NO POINTER EVENTS) */}
+  <div
+    className={`pointer-events-none relative z-10 ${
+      large ? "p-6 md:p-8" : "p-6"
+    }`}
+  >
+    <h3
+      className={`font-sans font-semibold text-white ${
+        large ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"
+      } mb-2`}
+    >
+      {project.title}
+    </h3>
+    <p
+      className={`font-sans text-neutral-300 ${
+        large ? "text-base md:text-lg" : "text-sm md:text-base"
+      }`}
+    >
+      {project.description}
+    </p>
+  </div>
+</div>
+
+    </div>
+  );
 
   return (
-    <section className="py-20 px-4 bg-black">
-      <div className="max-w-7xl mx-auto">
-        <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-4">
-          <EncryptedText 
+    <section className="bg-black px-4 py-20">
+      <div className="mx-auto max-w-7xl">
+        {/* Heading */}
+        <h2 className="mb-4 text-center text-4xl font-bold text-white md:text-5xl">
+          <EncryptedText
             text="Our Projects"
-            className="inline-block"
             revealDelayMs={30}
             encryptedClassName="text-cyan-500"
             revealedClassName="text-white"
           />
         </h2>
-        <p className="text-center text-neutral-400 mb-16 max-w-2xl mx-auto">
-          <EncryptedText 
+
+        <p className="mx-auto mb-16 max-w-2xl text-center text-neutral-400">
+          <EncryptedText
             text="Explore our portfolio of successful projects and innovative solutions"
-            className="inline-block"
             revealDelayMs={20}
             encryptedClassName="text-neutral-600"
             revealedClassName="text-neutral-400"
           />
         </p>
 
-        <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 list-none">
-          {/* Large Card - Spans 2 columns */}
-          <li className="md:col-span-2 min-h-[24rem]">
-            <div className="relative h-full rounded-2xl border border-neutral-800 p-2 md:rounded-3xl md:p-3">
-              <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-              />
-              <div className="relative flex h-full flex-col justify-end overflow-hidden rounded-xl bg-neutral-900">
-                <img
-                  src={projects[0].media}
-                  alt={projects[0].title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                <div className="relative z-10 p-6 md:p-8">
-                  <h3 className="font-sans text-2xl font-semibold text-white md:text-3xl mb-2">
-                    {projects[0].title}
-                  </h3>
-                  <p className="font-sans text-base text-neutral-300 md:text-lg">
-                    {projects[0].description}
-                  </p>
-                </div>
-              </div>
-            </div>
+        {/* Grid */}
+        <ul className="grid list-none grid-cols-1 gap-4 md:grid-cols-3">
+          <li className="min-h-[24rem] md:col-span-2">
+            <VideoCard project={projects[0]} large />
           </li>
 
-          {/* Small Card */}
           <li className="min-h-[24rem]">
-            <div className="relative h-full rounded-2xl border border-neutral-800 p-2 md:rounded-3xl md:p-3">
-              <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-              />
-              <div className="relative flex h-full flex-col justify-end overflow-hidden rounded-xl bg-neutral-900">
-                <img
-                  src={projects[1].media}
-                  alt={projects[1].title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                <div className="relative z-10 p-6">
-                  <h3 className="font-sans text-xl font-semibold text-white md:text-2xl mb-2">
-                    {projects[1].title}
-                  </h3>
-                  <p className="font-sans text-sm text-neutral-300 md:text-base">
-                    {projects[1].description}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <VideoCard project={projects[1]} />
           </li>
 
-          {/* Small Card */}
           <li className="min-h-[24rem]">
-            <div className="relative h-full rounded-2xl border border-neutral-800 p-2 md:rounded-3xl md:p-3">
-              <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-              />
-              <div className="relative flex h-full flex-col justify-end overflow-hidden rounded-xl bg-neutral-900">
-                <img
-                  src={projects[2].media}
-                  alt={projects[2].title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                <div className="relative z-10 p-6">
-                  <h3 className="font-sans text-xl font-semibold text-white md:text-2xl mb-2">
-                    {projects[2].title}
-                  </h3>
-                  <p className="font-sans text-sm text-neutral-300 md:text-base">
-                    {projects[2].description}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <VideoCard project={projects[2]} />
           </li>
 
-          {/* Large Card - Spans 2 columns */}
-          <li className="md:col-span-2 min-h-[24rem]">
-            <div className="relative h-full rounded-2xl border border-neutral-800 p-2 md:rounded-3xl md:p-3">
-              <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-              />
-              <div className="relative flex h-full flex-col justify-end overflow-hidden rounded-xl bg-neutral-900">
-                <img
-                  src={projects[3].media}
-                  alt={projects[3].title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                <div className="relative z-10 p-6 md:p-8">
-                  <h3 className="font-sans text-2xl font-semibold text-white md:text-3xl mb-2">
-                    {projects[3].title}
-                  </h3>
-                  <p className="font-sans text-base text-neutral-300 md:text-lg">
-                    {projects[3].description}
-                  </p>
-                </div>
-              </div>
-            </div>
+          <li className="min-h-[24rem] md:col-span-2">
+            <VideoCard project={projects[3]} large />
           </li>
 
-          {/* Small Card */}
           <li className="min-h-[24rem]">
-            <div className="relative h-full rounded-2xl border border-neutral-800 p-2 md:rounded-3xl md:p-3">
-              <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-              />
-              <div className="relative flex h-full flex-col justify-end overflow-hidden rounded-xl bg-neutral-900">
-                <img
-                  src={projects[4].media}
-                  alt={projects[4].title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                <div className="relative z-10 p-6">
-                  <h3 className="font-sans text-xl font-semibold text-white md:text-2xl mb-2">
-                    {projects[4].title}
-                  </h3>
-                  <p className="font-sans text-sm text-neutral-300 md:text-base">
-                    {projects[4].description}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <VideoCard project={projects[4]} />
           </li>
 
-          {/* Small Card */}
           <li className="min-h-[24rem]">
-            <div className="relative h-full rounded-2xl border border-neutral-800 p-2 md:rounded-3xl md:p-3">
-              <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-              />
-              <div className="relative flex h-full flex-col justify-end overflow-hidden rounded-xl bg-neutral-900">
-                <img
-                  src={projects[5].media}
-                  alt={projects[5].title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                <div className="relative z-10 p-6">
-                  <h3 className="font-sans text-xl font-semibold text-white md:text-2xl mb-2">
-                    {projects[5].title}
-                  </h3>
-                  <p className="font-sans text-sm text-neutral-300 md:text-base">
-                    {projects[5].description}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <VideoCard project={projects[5]} />
           </li>
 
-          {/* Small Card */}
           <li className="min-h-[24rem]">
-            <div className="relative h-full rounded-2xl border border-neutral-800 p-2 md:rounded-3xl md:p-3">
-              <GlowingEffect
-                spread={40}
-                glow={true}
-                disabled={false}
-                proximity={64}
-                inactiveZone={0.01}
-              />
-              <div className="relative flex h-full flex-col justify-end overflow-hidden rounded-xl bg-neutral-900">
-                <img
-                  src={projects[6].media}
-                  alt={projects[6].title}
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
-                <div className="relative z-10 p-6">
-                  <h3 className="font-sans text-xl font-semibold text-white md:text-2xl mb-2">
-                    {projects[6].title}
-                  </h3>
-                  <p className="font-sans text-sm text-neutral-300 md:text-base">
-                    {projects[6].description}
-                  </p>
-                </div>
-              </div>
-            </div>
+            <VideoCard project={projects[6]} />
           </li>
         </ul>
       </div>
