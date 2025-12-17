@@ -9,7 +9,6 @@ import {
   MobileNavMenu,
   MobileNavToggle,
   NavbarLogo,
-  NavbarButton,
 } from "@/components/ui/resizable-navbar";
 import Link from "next/link";
 
@@ -17,36 +16,41 @@ export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { name: "Home", link: "#" },
+    { name: "Home", link: "/" },
     { name: "Services", link: "#services" },
     { name: "Tools", link: "#tools" },
-    { name: "PortFolio", link: "/portfolio" },
+    { name: "Portfolio", link: "/portfolio" },
   ];
 
   return (
-    <Navbar className=" text-white  ">
+    <Navbar className="text-white">
       {/* Desktop Navigation */}
       <NavBody>
-        <NavbarLogo />
+<NavbarLogo/>
+
+        {/* Nav Items */}
         <NavItems
           items={navItems}
           className="space-x-6 text-white hover:text-[#2EC4D4] transition-colors"
         />
-        <NavbarButton
-          href="#contact"
-          variant="dark"
-          className="bg-[#2EC4D4] text-[#0F0D0D] font-semibold hover:bg-white hover:text-[#0F0D0D] transition rounded-lg"
+
+        {/* CTA Button */}
+        <Link
+          href="/portfolio"
+          className="bg-[#2EC4D4] text-[#0F0D0D] font-semibold px-5 py-2 rounded-lg
+                     hover:bg-white transition"
         >
-          <Link href="/portfolio">
           Get Started
-          </Link>
-        </NavbarButton>
+        </Link>
       </NavBody>
 
       {/* Mobile Navigation */}
       <MobileNav>
         <MobileNavHeader>
-          <NavbarLogo />
+          <Link href="/" className="font-bold">
+            Arm Digital
+          </Link>
+
           <MobileNavToggle
             isOpen={isOpen}
             onClick={() => setIsOpen(!isOpen)}
@@ -58,24 +62,37 @@ export default function Header() {
           onClose={() => setIsOpen(false)}
           className="bg-[#0F0D0D] text-white"
         >
-          {navItems.map((item, idx) => (
-            <a
-              key={idx}
-              href={item.link}
-              className="text-white px-3 py-2 rounded hover:text-[#2EC4D4] transition-colors"
-              onClick={() => setIsOpen(false)}
-            >
-              {item.name}
-            </a>
-          ))}
+          {navItems.map((item, idx) =>
+            item.link.startsWith("#") ? (
+              <a
+                key={idx}
+                href={item.link}
+                className="px-3 py-2 hover:text-[#2EC4D4]"
+                onClick={() => setIsOpen(false)}
+              >
+                {item.name}
+              </a>
+            ) : (
+              <Link
+                key={idx}
+                href={item.link}
+                className="px-3 py-2 hover:text-[#2EC4D4]"
+                onClick={() => setIsOpen(false)}
+              >
+                {item.name}
+              </Link>
+            )
+          )}
 
-          <a
-            href="#contact"
-            className="mt-4 bg-[#2EC4D4] text-[#0F0D0D] px-4 py-2 rounded-lg text-center font-semibold hover:bg-white transition"
+          {/* Mobile CTA */}
+          <Link
+            href="/portfolio"
+            className="mt-4 bg-[#2EC4D4] text-[#0F0D0D] px-4 py-2 rounded-lg
+                       text-center font-semibold hover:bg-white transition"
             onClick={() => setIsOpen(false)}
           >
             Get Started
-          </a>
+          </Link>
         </MobileNavMenu>
       </MobileNav>
     </Navbar>

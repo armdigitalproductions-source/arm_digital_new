@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 
 export default function PortfolioPage() {
   return (
-    <main className="min-h-screen bg-[#0F0D0D] text-[#FFFFFF] overflow-hidden">
+    <main className=" text-[#FFFFFF] ">
       <Header />
 
       {/* Spacing below header */}

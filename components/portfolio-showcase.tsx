@@ -21,7 +21,7 @@ export default function PortfolioShowcase() {
       description: "Sports news & media publishing platform",
       url: "https://firstsportz.com/",
       category: "media",
-      image: "/portfolio/firstsportz.jpg",
+      image: "/portfolio/photo2.png",
     },
     {
       id: 3,
@@ -29,7 +29,7 @@ export default function PortfolioShowcase() {
       description: "Entertainment & viral content platform",
       url: "https://firstcuriosity.com/",
       category: "media",
-      image: "/portfolio/firstcuriosity.jpg",
+      image: "/portfolio/photo3.png",
     },
     {
       id: 4,
@@ -37,7 +37,7 @@ export default function PortfolioShowcase() {
       description: "Modern business website & digital presence",
       url: "https://stubb.in/",
       category: "website",
-      image: "/portfolio/stubb.jpg",
+      image: "/portfolio/photo4.png",
     },
     {
       id: 5,
@@ -45,7 +45,7 @@ export default function PortfolioShowcase() {
       description: "Construction company website & lead funnel",
       url: "https://fkconstructions.com/",
       category: "website",
-      image: "/portfolio/fk.jpg",
+      image: "/portfolio/photo5.png",
     },
     {
       id: 6,
@@ -53,7 +53,7 @@ export default function PortfolioShowcase() {
       description: "Instagram branding & social media growth",
       url: "https://www.instagram.com/northshore_medispa/",
       category: "social",
-      image: "/portfolio/northshore.jpg",
+      image: "/portfolio/photo7.png",
     },
     {
       id: 7,
@@ -61,7 +61,7 @@ export default function PortfolioShowcase() {
       description: "YouTube video production & cinematic content",
       url: "https://www.youtube.com/@ryan_pictures",
       category: "video",
-      image: "/portfolio/ryan.jpg",
+      image: "/portfolio/photo8.png",
     },
     {
       id: 8,
@@ -69,7 +69,7 @@ export default function PortfolioShowcase() {
       description: "Retail & construction supplies website",
       url: "https://lalisbuildmart.com/",
       category: "website",
-      image: "/portfolio/lalis.jpg",
+      image: "/portfolio/photo6.png",
     },
   ]
 
